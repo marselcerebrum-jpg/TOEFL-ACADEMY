@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Marketing & Sales TOEFL Academy — Sep 2025-Jun 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root { color-scheme: light; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #F0F2F5; color: #312E81; line-height: 1.5; }
+.dashboard { max-width: 1400px; margin: 0 auto; padding: 24px; }
+.header { background: linear-gradient(135deg, #312E81 0%, #6366F1 100%); border-radius: 16px; padding: 32px; margin-bottom: 24px; color: white; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.header h1 { font-size: 28px; font-weight: 700; }
+.header .subtitle { font-size: 14px; color: #C7D2FE; margin-top: 4px; }
+.header .badge { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: #E2E8F0; }
+.header .badge strong { color: #A5B4FC; }
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.kpi-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); position: relative; overflow: hidden; }
+.kpi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+.kpi-card.ig::before { background: linear-gradient(90deg, #E1306C, #F77737, #FCAF45); }
+.kpi-card.tt::before { background: linear-gradient(90deg, #00F2EA, #FF0050); }
+.kpi-card.green::before { background: #059669; }
+.kpi-card.red::before { background: #EF4444; }
+.kpi-card.blue::before { background: #3B82F6; }
+.kpi-card.purple::before { background: #8B5CF6; }
+.kpi-card.gold::before { background: linear-gradient(90deg, #F59E0B, #D97706); }
+.kpi-card.indigo::before { background: linear-gradient(90deg, #6366F1, #4F46E5); }
+.kpi-card.teal::before { background: linear-gradient(90deg, #14B8A6, #0D9488); }
+.kpi-card.rose::before { background: linear-gradient(90deg, #F43F5E, #E11D48); }
+.kpi-label { font-size: 12px; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+.kpi-value { font-size: 28px; font-weight: 700; margin: 4px 0; color: #312E81; }
+.kpi-sub { font-size: 12px; color: #64748B; }
+.kpi-change { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+.kpi-change.up { background: #D1FAE5; color: #059669; }
+.kpi-change.down { background: #FEE2E2; color: #DC2626; }
+.kpi-change.flat { background: #F1F5F9; color: #64748B; }
+.section { margin-bottom: 24px; }
+.section-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.section-title .icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; }
+.section-title .icon.ig { background: linear-gradient(135deg, #E1306C, #F77737); }
+.section-title .icon.tt { background: #000; }
+.section-title .icon.alert { background: #EF4444; }
+.section-title .icon.star { background: #F59E0B; }
+.section-title .icon.sales { background: linear-gradient(135deg, #F59E0B, #D97706); }
+.section-title .icon.funnel { background: linear-gradient(135deg, #6366F1, #4F46E5); }
+.section-title .icon.diag { background: linear-gradient(135deg, #EF4444, #DC2626); }
+.section-title .icon.konten { background: linear-gradient(135deg, #6366F1, #4F46E5); }
+.section-title .icon.pilar { background: linear-gradient(135deg, #6366F1, #4F46E5); }
+.section-title .icon.audit { background: linear-gradient(135deg, #8B5CF6, #7C3AED); }
+.section-title .icon.roadmap { background: linear-gradient(135deg, #F97316, #EA580C); }
+.section-title .icon.target { background: linear-gradient(135deg, #EF4444, #DC2626); }
+.section-title .icon.komp { background: linear-gradient(135deg, #6366F1, #312E81); }
+.section-title .icon.app { background: linear-gradient(135deg, #6366F1, #4F46E5); }
+.chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 20px; margin-bottom: 24px; }
+.chart-card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.chart-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 16px; color: #334155; }
+.chart-card .chart-wrap { position: relative; height: 320px; }
+.chart-full { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 24px; }
+.chart-full h3 { font-size: 15px; font-weight: 600; margin-bottom: 16px; color: #334155; }
+.chart-full .chart-wrap { position: relative; height: 380px; }
+.table-card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); overflow-x: auto; margin-bottom: 24px; }
+.table-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 16px; color: #334155; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: #F8FAFC; padding: 10px 12px; text-align: left; font-weight: 600; color: #475569; border-bottom: 2px solid #E2E8F0; white-space: nowrap; }
+td { padding: 10px 12px; border-bottom: 1px solid #F1F5F9; white-space: nowrap; }
+tr:hover td { background: #F8FAFC; }
+.highlight-row td { background: #EEF2FF; font-weight: 600; }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 11px; font-weight: 700; }
+.rank-1 { background: #FEF3C7; color: #B45309; }
+.rank-2 { background: #E2E8F0; color: #475569; }
+.rank-3 { background: #FFEDD5; color: #C2410C; }
+.rank-4,.rank-5,.rank-6,.rank-7,.rank-8 { background: #F1F5F9; color: #64748B; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.tag-green { background: #D1FAE5; color: #059669; }
+.tag-red { background: #FEE2E2; color: #DC2626; }
+.tag-yellow { background: #FEF3C7; color: #B45309; }
+.tag-blue { background: #DBEAFE; color: #2563EB; }
+.tag-pink { background: #FCE7F3; color: #BE185D; }
+.tag-cyan { background: #CFFAFE; color: #0E7490; }
+.tag-orange { background: #FFEDD5; color: #C2410C; }
+.tag-purple { background: #EDE9FE; color: #6D28D9; }
+.grade-badge { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:10px; font-size:16px; font-weight:800; color:white; }
+.grade-A { background:#059669; }
+.grade-B { background:#3B82F6; }
+.grade-C { background:#F59E0B; }
+.grade-D { background:#EF4444; }
+.pilar-bar { display:flex; height:40px; border-radius:8px; overflow:hidden; margin:8px 0; }
+.pilar-bar div { display:flex; align-items:center; justify-content:center; color:white; font-size:12px; font-weight:700; }
+.roadmap-phase { background:white; border-radius:12px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,0.08); border-top:4px solid; }
+.roadmap-phase.phase1 { border-color:#6366F1; }
+.roadmap-phase.phase2 { border-color:#F59E0B; }
+.roadmap-phase.phase3 { border-color:#EF4444; }
+.roadmap-phase h4 { font-size:15px; font-weight:700; margin-bottom:8px; }
+.roadmap-phase ul { list-style:none; padding:0; }
+.roadmap-phase li { font-size:13px; color:#475569; padding:4px 0; padding-left:20px; position:relative; }
+.roadmap-phase li::before { content:'\2192'; position:absolute; left:0; color:#6366F1; font-weight:700; }
+.roadmap-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; margin-bottom:24px; }
+.format-comparison { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:24px; }
+.format-card { background:white; border-radius:12px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,0.08); text-align:center; border-top:4px solid #6366F1; }
+.format-card h4 { font-size:14px; font-weight:700; margin-bottom:8px; }
+.format-card .format-score { font-size:32px; font-weight:800; margin:8px 0; }
+.format-card .format-score.high { color:#059669; }
+.format-card .format-score.mid { color:#F59E0B; }
+.format-card .format-score.low { color:#EF4444; }
+.format-card p { font-size:12px; color:#64748B; }
+.insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.insight-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border-left: 4px solid; }
+.insight-card.danger { border-color: #EF4444; }
+.insight-card.warning { border-color: #F59E0B; }
+.insight-card.success { border-color: #059669; }
+.insight-card.info { border-color: #6366F1; }
+.insight-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.insight-card p { font-size: 13px; color: #475569; }
+.insight-card .metric { font-size: 20px; font-weight: 700; margin: 8px 0; }
+.insight-card .metric.red { color: #EF4444; }
+.insight-card .metric.green { color: #059669; }
+.insight-card .metric.yellow { color: #F59E0B; }
+.footer { text-align: center; padding: 24px; color: #94A3B8; font-size: 12px; }
+.footer a { color: #6366F1; text-decoration: none; }
+.source-note { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 16px; font-size: 11px; color: #64748B; margin-bottom: 24px; }
+.source-note strong { color: #475569; }
+.funnel-row { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+.funnel-bar { height:36px; border-radius:6px; display:flex; align-items:center; padding:0 12px; color:white; font-weight:600; font-size:13px; min-width:60px; }
+.funnel-label { font-size:13px; color:#475569; min-width:140px; font-weight:600; }
+.funnel-pct { font-size:12px; color:#64748B; min-width:60px; }
+.tab-nav { display:flex; gap:6px; margin-bottom:24px; background:white; border-radius:12px; padding:6px; box-shadow:0 1px 3px rgba(0,0,0,0.08); flex-wrap:wrap; position:sticky; top:0; z-index:100; }
+.tab-btn { padding:10px 20px; border-radius:8px; border:none; background:transparent; font-size:14px; font-weight:600; color:#64748B; cursor:pointer; transition:all 0.2s; display:flex; align-items:center; gap:6px; white-space:nowrap; }
+.tab-btn:hover { background:#F1F5F9; color:#334155; }
+.tab-btn.active { background:#6366F1; color:white; box-shadow:0 2px 8px rgba(99,102,241,0.3); }
+.tab-btn .tab-icon { width:22px; height:22px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; }
+.tab-btn .tab-icon.ig { background:linear-gradient(135deg,#E1306C,#F77737); color:white; }
+.tab-btn .tab-icon.sales { background:linear-gradient(135deg,#F59E0B,#D97706); color:white; }
+.tab-btn .tab-icon.konten { background:linear-gradient(135deg,#6366F1,#4F46E5); color:white; }
+.tab-btn .tab-icon.komp { background:linear-gradient(135deg,#6366F1,#312E81); color:white; }
+.tab-btn .tab-icon.target { background:linear-gradient(135deg,#EF4444,#DC2626); color:white; }
+.tab-btn .tab-icon.action { background:linear-gradient(135deg,#F59E0B,#EF4444); color:white; }
+.tab-btn .tab-icon.all { background:#6366F1; color:white; }
+.tab-page { display:block; }
+.tab-page.hidden { display:none; }
+.target-card { background:white; border-radius:12px; padding:24px; box-shadow:0 1px 3px rgba(0,0,0,0.08); margin-bottom:16px; }
+.target-card h4 { font-size:14px; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+.target-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+.target-row .label { font-size:12px; color:#64748B; font-weight:600; }
+.target-row .value { font-size:14px; font-weight:700; }
+.progress-track { height:28px; background:#F1F5F9; border-radius:8px; overflow:hidden; position:relative; margin:8px 0 12px; }
+.progress-fill { height:100%; border-radius:8px; display:flex; align-items:center; justify-content:flex-end; padding-right:8px; font-size:11px; font-weight:700; color:white; min-width:40px; transition:width 1s ease; }
+.progress-fill.red { background:linear-gradient(90deg,#EF4444,#F87171); }
+.progress-fill.yellow { background:linear-gradient(90deg,#F59E0B,#FBBF24); }
+.progress-fill.green { background:linear-gradient(90deg,#059669,#34D399); }
+.progress-fill.blue { background:linear-gradient(90deg,#6366F1,#818CF8); }
+.gap-box { background:#FEF2F2; border:1px solid #FECACA; border-radius:8px; padding:12px 16px; margin-top:8px; }
+.gap-box.ok { background:#F0FDF4; border-color:#BBF7D0; }
+.gap-box .gap-title { font-size:12px; font-weight:700; color:#991B1B; margin-bottom:4px; }
+.gap-box.ok .gap-title { color:#166534; }
+.gap-box p { font-size:12px; color:#475569; }
+.countdown-badge { background:linear-gradient(135deg,#312E81,#6366F1); color:white; border-radius:12px; padding:20px 24px; text-align:center; margin-bottom:24px; }
+.countdown-badge .days { font-size:48px; font-weight:800; }
+.countdown-badge .days-label { font-size:14px; color:#C7D2FE; margin-top:4px; }
+.target-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-bottom:24px; }
+.multiplier { display:inline-flex; align-items:center; gap:4px; background:#FEF2F2; color:#991B1B; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:700; }
+.multiplier.ok { background:#F0FDF4; color:#166534; }
+.action-plan-header { background: linear-gradient(135deg, #312E81 0%, #4F46E5 100%); border-radius: 16px; padding: 28px 32px; margin-bottom: 24px; color: white; }
+.action-plan-header h2 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.action-plan-header p { font-size: 13px; color: #C7D2FE; }
+.plan-section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #E2E8F0; }
+.plan-section-header .plan-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: white; }
+.plan-section-header .plan-icon.mkt { background: linear-gradient(135deg, #6366F1, #7C3AED); }
+.plan-section-header .plan-icon.sls { background: linear-gradient(135deg, #F59E0B, #EF4444); }
+.plan-section-header h3 { font-size: 18px; font-weight: 700; color: #312E81; }
+.plan-section-header span { font-size: 13px; color: #64748B; }
+.action-card { background: white; border-radius: 14px; padding: 0; box-shadow: 0 1px 4px rgba(0,0,0,0.07); margin-bottom: 14px; overflow: hidden; display: flex; transition: transform 0.15s, box-shadow 0.15s; }
+.action-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+.action-num { min-width: 52px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; color: white; }
+.action-num.mkt { background: linear-gradient(180deg, #6366F1, #7C3AED); }
+.action-num.sls { background: linear-gradient(180deg, #F59E0B, #EF4444); }
+.action-num.top3 { font-size: 24px; }
+.action-body { flex: 1; padding: 16px 20px; }
+.action-body h4 { font-size: 15px; font-weight: 700; color: #312E81; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.action-body p { font-size: 13px; color: #475569; line-height: 1.55; margin-bottom: 8px; }
+.action-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.action-tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+.action-tag.impact-high { background: #DCFCE7; color: #166534; }
+.action-tag.impact-med { background: #FEF9C3; color: #854D0E; }
+.action-tag.effort-low { background: #DBEAFE; color: #1E40AF; }
+.action-tag.effort-med { background: #F3E8FF; color: #6B21A8; }
+.action-tag.effort-high { background: #FEE2E2; color: #991B1B; }
+.action-tag.time-now { background: #D1FAE5; color: #065F46; }
+.action-tag.time-week { background: #FEF3C7; color: #92400E; }
+.action-tag.time-month { background: #FFE4E6; color: #9F1239; }
+.action-tag.priority { background: #EF4444; color: white; }
+.action-kpi { font-size: 12px; color: #64748B; margin-top: 4px; font-style: italic; }
+@media (max-width: 768px) {
+  .dashboard { padding: 12px; }
+  .header h1 { font-size: 20px; }
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .chart-grid { grid-template-columns: 1fr; }
+  .kpi-value { font-size: 22px; }
+  .tab-nav { position:static; }
+  .tab-btn { padding:8px 12px; font-size:12px; }
+}
+</style>
+</head>
+<body>
+<div class="dashboard">
+
+
+  <div class="header">
+    <div>
+      <h1>Dashboard Marketing &amp; Sales — TOEFL Academy</h1>
+      <div class="subtitle">Bimbel TOEFL Online Bersertifikat | Sep 2025 — Jun 2026 | 5 Kompetitor | Growing Fast</div>
+    </div>
+    <div class="badge">Data SocialBlade: <strong>25 Juni 2026</strong></div>
+  </div>
+  <div class="source-note">
+    <strong>Sumber Data Marketing:</strong> SocialBlade.com (real-time scrape 25 Jun 2026) untuk akun @toefl_academy.id (IG &amp; TT) + 5 kompetitor: MySkill, YEC, BelajarTOEFLBareng, TOEFLLounge, Fulbright Indonesia. Catatan: 2 akun IG (myskills.id, toefllounge) &amp; 3 akun TT tidak ter-track di SocialBlade.
+    <br><strong>Sumber Data Sales:</strong> Database Produksi TOEFL Academy via Centil Analytics (query real-time 25 Jun 2026). Revenue &amp; transaksi = status sukses. Jun 2026 data s.d. tanggal 25.
+  </div>
+
+
+  <div class="tab-nav" id="tabNav">
+    <button class="tab-btn active" data-tab="marketing" onclick="showTab('marketing')">
+      <span class="tab-icon ig">IG</span> Marketing
+    </button>
+    <button class="tab-btn" data-tab="sales" onclick="showTab('sales')">
+      <span class="tab-icon sales">$</span> Sales &amp; Revenue
+    </button>
+    <button class="tab-btn" data-tab="kompetitor" onclick="showTab('kompetitor')">
+      <span class="tab-icon komp">VS</span> Kompetitor
+    </button>
+    <button class="tab-btn" data-tab="strategi" onclick="showTab('strategi')">
+      <span class="tab-icon konten">&#9654;</span> Strategi Konten
+    </button>
+    <button class="tab-btn" data-tab="target" onclick="showTab('target')">
+      <span class="tab-icon target">&#127919;</span> Target Juni
+    </button>
+    <button class="tab-btn" data-tab="actionplan" onclick="showTab('actionplan')">
+      <span class="tab-icon action">&#9889;</span> Action Plan
+    </button>
+    <button class="tab-btn" data-tab="semua" onclick="showTab('semua')">
+      <span class="tab-icon all">&#10022;</span> Semua
+    </button>
+  </div>
+
+
+  <div class="tab-page" id="tab-marketing">
+    <div class="kpi-row">
+      <div class="kpi-card tt">
+        <div class="kpi-label">TikTok Followers</div>
+        <div class="kpi-value">57.800</div>
+        <div class="kpi-sub">1 Juta Likes total, 2.197 videos</div>
+        <span class="kpi-change up">&#9650; Growing (tracking paused)</span>
+      </div>
+      <div class="kpi-card ig">
+        <div class="kpi-label">IG Followers</div>
+        <div class="kpi-value">352</div>
+        <div class="kpi-sub">ER 14,56% (sangat tinggi!), 126 posts</div>
+        <span class="kpi-change up">&#9650; ER 14,56% — micro account power</span>
+      </div>
+      <div class="kpi-card indigo">
+        <div class="kpi-label">App Signups (Jun)</div>
+        <div class="kpi-value">856</div>
+        <div class="kpi-sub">ALL-TIME HIGH — tumbuh 33% vs Mei</div>
+        <span class="kpi-change up">&#9650; +33% MoM</span>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Active Premium</div>
+        <div class="kpi-value">141</div>
+        <div class="kpi-sub">Tryout + Course aktif</div>
+        <span class="kpi-change up">&#9650; Growing</span>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">Revenue Juni (ATH)</div>
+        <div class="kpi-value">Rp8,1Jt</div>
+        <div class="kpi-sub">ALL-TIME HIGH! +28% vs Mei</div>
+        <span class="kpi-change up">&#9650; 3 bulan berturut naik</span>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">Kompetitor Terbesar</div>
+        <div class="kpi-value">114K</div>
+        <div class="kpi-sub">@fulbrightindonesia (IG)</div>
+        <span class="kpi-change flat">Tapi bukan bimbel langsung</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon alert">!</div> Temuan Kritis — Marketing TOEFL Academy</div>
+      <div class="insight-grid">
+        <div class="insight-card success">
+          <h4>TikTok Aset Kuat — 57.8K + 1Jt Likes</h4>
+          <div class="metric green">57.800 followers TT</div>
+          <p>2.197 video dengan 1 juta total likes. Basis content kuat. Volume video paling banyak ke-2 setelah MySkill (2.449).</p>
+        </div>
+        <div class="insight-card success">
+          <h4>Revenue 3 Bulan Berturut Naik &#128640;</h4>
+          <div class="metric green">Apr &rarr; Mei &rarr; Jun ATH</div>
+          <p>Rp5,8Jt &rarr; Rp6,4Jt &rarr; Rp8,1Jt. Tren positif sangat kuat. Juni 2026 = ALL-TIME HIGH revenue.</p>
+        </div>
+        <div class="insight-card warning">
+          <h4>IG Micro Account — 352 Followers, ER 14,56%</h4>
+          <div class="metric yellow">352 followers</div>
+          <p>@toefl_academy.id IG masih sangat kecil (352 followers) tapi ER 14,56% = TERTINGGI di antara semua akun! Micro account dengan super-engaged audience. Perlu scale followers ASAP.</p>
+        </div>
+        <div class="insight-card warning">
+          <h4>Niche Kompetitor Under-Served</h4>
+          <div class="metric yellow">Opportunity!</div>
+          <p>@belajartoeflbareng INACTIVE sejak Jan 2026. @yec.co.id TT BANNED. Kompetitor direct semakin sedikit = peluang dominasi.</p>
+        </div>
+        <div class="insight-card danger">
+          <h4>MySkill.id = Ancaman Terbesar TikTok</h4>
+          <div class="metric red">106.5K TT (2x lipat)</div>
+          <p>@myskill.id punya 106.5K TT followers, 2x lipat TOEFL Academy. Tapi mereka bukan bimbel TOEFL murni — lebih ke career skills.</p>
+        </div>
+        <div class="insight-card info">
+          <h4>Signups Accelerating</h4>
+          <div class="metric green">856 Jun (ATH)</div>
+          <p>Dari 274 (Mar) ke 856 (Jun) = 3x lipat dalam 3 bulan. Momentum signups paling kuat sepanjang sejarah platform.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>TikTok Followers — TOEFL Academy vs Kompetitor</h3>
+        <div class="chart-wrap"><canvas id="chartTTFollowers"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Instagram Followers — Kompetitor yang Ter-track</h3>
+        <div class="chart-wrap"><canvas id="chartIGFollowers"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>IG Engagement Rate — Kompetitor</h3>
+        <div class="chart-wrap"><canvas id="chartIGER"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>IG 14-Day Growth — Kompetitor</h3>
+        <div class="chart-wrap"><canvas id="chartIG14d"></canvas></div>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <h3>Perbandingan Instagram — TOEFL Academy vs 5 Kompetitor</h3>
+      <table>
+        <thead><tr><th>Rank</th><th>Akun</th><th>Followers</th><th>ER</th><th>Avg Likes</th><th>Comments</th><th>Posts</th><th>14d Growth</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><span class="rank-badge rank-1">1</span></td><td>@fulbrightindonesia</td><td>114.000</td><td>0,65%</td><td>727</td><td>15,6</td><td>3.063</td><td style="color:#059669">+352</td><td><span class="tag tag-green">GROWING</span></td></tr>
+          <tr><td><span class="rank-badge rank-2">2</span></td><td>@yec.co.id</td><td>73.496</td><td>0,16%</td><td>112</td><td>2,3</td><td>4.156</td><td style="color:#059669">+388</td><td><span class="tag tag-green">GROWING</span></td></tr>
+          <tr><td><span class="rank-badge rank-3">3</span></td><td>@belajartoeflbareng</td><td>52.870</td><td>0,04%</td><td>16</td><td>4,0</td><td>975</td><td style="color:#DC2626">0</td><td><span class="tag tag-red">INACTIVE</span></td></tr>
+          <tr class="highlight-row"><td><span class="rank-badge rank-4">4</span></td><td><strong>@toefl_academy.id</strong></td><td>352</td><td style="color:#059669"><strong>14,56%</strong></td><td>48,5</td><td>2,75</td><td>126</td><td style="color:#64748B">Baru tracking</td><td><span class="tag tag-green">ER TERTINGGI!</span></td></tr>
+          <tr><td><span class="rank-badge rank-5">—</span></td><td>@myskills.id</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td><span class="tag tag-yellow">NOT TRACKED</span></td></tr>
+          <tr><td><span class="rank-badge rank-6">—</span></td><td>@toefllounge</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td><span class="tag tag-yellow">NOT TRACKED</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Marketing Health Score — TOEFL Academy</h3>
+        <div class="chart-wrap"><canvas id="chartHealthScore"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>User Signups Monthly — TOEFL Academy App (2026)</h3>
+        <div class="chart-wrap"><canvas id="chartSignups"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon diag">&#9888;</div> Diagnosa Marketing TOEFL Academy</div>
+      <div class="insight-grid">
+        <div class="insight-card success">
+          <h4>TikTok Leader di Niche TOEFL Bimbel</h4>
+          <p>57.8K TT followers, hanya kalah dari MySkill (106.5K) yang bukan murni TOEFL. YEC TT BANNED. Posisi sangat kuat.</p>
+        </div>
+        <div class="insight-card warning">
+          <h4>Instagram = Micro Account (352 Followers)</h4>
+          <p>ER 14,56% luar biasa tinggi tapi base followers hanya 352. Gap besar vs kompetitor (Fulbright 114K, YEC 73K). Growth IG = prioritas #1.</p>
+        </div>
+        <div class="insight-card success">
+          <h4>Signups Momentum Luar Biasa</h4>
+          <p>856 signups di Juni = 3x lipat dari Maret (274). Trajectory sangat positif. Fokus maintain dan akselerasi momentum.</p>
+        </div>
+        <div class="insight-card info">
+          <h4>Kompetitor Melemah = Peluang Emas</h4>
+          <p>@belajartoeflbareng INACTIVE, @yec.co.id TT BANNED, @toefllounge tidak terdeteksi. Pasar TOEFL online semakin terbuka.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="tab-page hidden" id="tab-sales">
+    <div class="kpi-row">
+      <div class="kpi-card gold">
+        <div class="kpi-label">Revenue YTD 2026</div>
+        <div class="kpi-value">Rp29,5Jt</div>
+        <div class="kpi-sub">Jan-Jun 2026 (Jun s.d. tgl 25)</div>
+        <span class="kpi-change up">&#9650; Jun = ATH Rp8,1Jt</span>
+      </div>
+      <div class="kpi-card indigo">
+        <div class="kpi-label">Total Transaksi YTD</div>
+        <div class="kpi-value">201</div>
+        <div class="kpi-sub">Transaksi sukses Jan-Jun 2026</div>
+        <span class="kpi-change up">&#9650; Avg 34/bulan</span>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-label">Revenue Juni (ATH)</div>
+        <div class="kpi-value">Rp8,1Jt</div>
+        <div class="kpi-sub">58 transaksi (s.d. tgl 25)</div>
+        <span class="kpi-change up">&#9650; +28% vs Mei</span>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">Avg Harga Transaksi</div>
+        <div class="kpi-value">Rp140.095</div>
+        <div class="kpi-sub">Juni 2026</div>
+        <span class="kpi-change up">&#9650; 75% di atas target Rp80K</span>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-label">Active Premium</div>
+        <div class="kpi-value">141</div>
+        <div class="kpi-sub">User premium aktif saat ini</div>
+        <span class="kpi-change up">&#9650; Tryout + Course</span>
+      </div>
+      <div class="kpi-card rose">
+        <div class="kpi-label">Perdana vs Perpanjangan</div>
+        <div class="kpi-value">89% / 11%</div>
+        <div class="kpi-sub">Rasio revenue Jan-Jun</div>
+        <span class="kpi-change flat">Akuisisi dominan</span>
+      </div>
+    </div>
+
+    <div class="chart-full">
+      <h3>Revenue Trend Monthly — Sep 2025 s.d. Jun 2026</h3>
+      <div class="chart-wrap"><canvas id="chartRevenue"></canvas></div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Top 5 Package by Revenue — Juni 2026</h3>
+        <div class="chart-wrap"><canvas id="chartTopPkg"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Perdana vs Perpanjangan — Revenue per Bulan</h3>
+        <div class="chart-wrap"><canvas id="chartPerdanaPerpanj"></canvas></div>
+      </div>
+    </div>
+
+    <div class="chart-full">
+      <h3>Transaksi Sukses per Bulan — Sep 2025 s.d. Jun 2026</h3>
+      <div class="chart-wrap"><canvas id="chartTrxTrend"></canvas></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon funnel">&#9660;</div> Conversion Funnel — TOEFL Academy Juni</div>
+      <div style="background:white;border-radius:12px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,0.08);margin-bottom:24px;">
+        <div class="funnel-row"><div class="funnel-label">Signups (Jun)</div><div class="funnel-bar" style="width:100%;background:linear-gradient(90deg,#6366F1,#818CF8);">856</div><div class="funnel-pct">100%</div></div>
+        <div class="funnel-row"><div class="funnel-label">Active Premium</div><div class="funnel-bar" style="width:16.5%;background:linear-gradient(90deg,#8B5CF6,#A78BFA);">141</div><div class="funnel-pct">16,5%</div></div>
+        <div class="funnel-row"><div class="funnel-label">Paid Users (Jun)</div><div class="funnel-bar" style="width:6.7%;background:linear-gradient(90deg,#F59E0B,#FBBF24);">57</div><div class="funnel-pct">6,7%</div></div>
+        <div class="funnel-row"><div class="funnel-label">Perpanjangan (Jun)</div><div class="funnel-bar" style="width:0.4%;background:linear-gradient(90deg,#EF4444,#F87171);">3</div><div class="funnel-pct">0,4%</div></div>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <h3>Detail Revenue Bulanan — Sep 2025 s.d. Jun 2026</h3>
+      <table>
+        <thead><tr><th>Bulan</th><th>Revenue</th><th>Trx</th><th>Paying</th><th>New</th><th>Avg Trx</th><th>Perdana</th><th>Perpanjangan</th><th>MoM</th></tr></thead>
+        <tbody>
+          <tr><td>Sep 2025</td><td><strong>Rp4,1Jt</strong></td><td>29</td><td>29</td><td>28</td><td>Rp139.902</td><td>Rp3,9Jt</td><td>Rp203K</td><td>—</td></tr>
+          <tr><td>Oct 2025</td><td><strong>Rp4,8Jt</strong></td><td>36</td><td>36</td><td>35</td><td>Rp133.120</td><td>Rp4,6Jt</td><td>Rp233K</td><td><span class="tag tag-green">+18,1%</span></td></tr>
+          <tr><td>Nov 2025</td><td><strong>Rp2,5Jt</strong></td><td>22</td><td>22</td><td>21</td><td>Rp115.376</td><td>Rp2,4Jt</td><td>Rp173K</td><td><span class="tag tag-red">-47,0%</span></td></tr>
+          <tr><td>Des 2025</td><td><strong>Rp3,9Jt</strong></td><td>32</td><td>30</td><td>29</td><td>Rp123.370</td><td>Rp3,6Jt</td><td>Rp374K</td><td><span class="tag tag-green">+55,5%</span></td></tr>
+          <tr><td>Jan 2026</td><td><strong>Rp3,4Jt</strong></td><td>24</td><td>23</td><td>23</td><td>Rp140.344</td><td>Rp3,3Jt</td><td>Rp102K</td><td><span class="tag tag-red">-14,7%</span></td></tr>
+          <tr><td>Feb 2026</td><td><strong>Rp2,4Jt</strong></td><td>17</td><td>16</td><td>13</td><td>Rp143.042</td><td>Rp1,8Jt</td><td>Rp600K</td><td><span class="tag tag-red">-27,8%</span></td></tr>
+          <tr><td>Mar 2026</td><td><strong>Rp3,5Jt</strong></td><td>22</td><td>21</td><td>20</td><td>Rp157.522</td><td>Rp3,1Jt</td><td>Rp345K</td><td><span class="tag tag-green">+42,5%</span></td></tr>
+          <tr><td>Apr 2026</td><td><strong>Rp5,8Jt</strong></td><td>38</td><td>36</td><td>32</td><td>Rp152.677</td><td>Rp4,8Jt</td><td>Rp1,0Jt</td><td><span class="tag tag-green">+67,4%</span></td></tr>
+          <tr><td>Mei 2026</td><td><strong>Rp6,4Jt</strong></td><td>42</td><td>39</td><td>36</td><td>Rp151.289</td><td>Rp5,5Jt</td><td>Rp849K</td><td><span class="tag tag-green">+9,5%</span></td></tr>
+          <tr class="highlight-row"><td>Jun 2026*</td><td><strong>Rp8,1Jt</strong></td><td>58</td><td>57</td><td>56</td><td>Rp140.095</td><td>Rp7,8Jt</td><td>Rp323K</td><td><span class="tag tag-green">+27,9%</span></td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:11px;color:#94A3B8;margin-top:8px;">*Juni 2026 = data parsial s.d. tanggal 25 | ALL-TIME HIGH revenue</div>
+    </div>
+
+    <div class="table-card">
+      <h3>Top Paket by Revenue — Juni 2026 (25 hari)</h3>
+      <table>
+        <thead><tr><th>Rank</th><th>Paket</th><th>Tipe</th><th>Trx</th><th>Revenue</th><th>Avg Bayar</th></tr></thead>
+        <tbody>
+          <tr><td><span class="rank-badge rank-1">1</span></td><td>Starter Plan 1 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td>23</td><td>Rp2.303.950</td><td>Rp100.172</td></tr>
+          <tr><td><span class="rank-badge rank-2">2</span></td><td>Paket Bimbel TOEFL 3 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td>14</td><td>Rp2.152.500</td><td>Rp153.750</td></tr>
+          <tr><td><span class="rank-badge rank-3">3</span></td><td>Ace Plan 1 Minggu</td><td><span class="tag tag-blue">Perdana</span></td><td>7</td><td>Rp1.176.535</td><td>Rp168.076</td></tr>
+          <tr><td><span class="rank-badge rank-4">4</span></td><td>Booster Plan 1 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td>7</td><td>Rp1.160.535</td><td>Rp165.791</td></tr>
+          <tr><td><span class="rank-badge rank-5">5</span></td><td>Paket Komplit (Booster) 1 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td>3</td><td>Rp604.500</td><td>Rp201.500</td></tr>
+          <tr><td><span class="rank-badge rank-6">6</span></td><td>Latihan Soal TOEFL 3bln</td><td><span class="tag tag-cyan">Perpanjangan</span></td><td>2</td><td>Rp323.000</td><td>Rp161.500</td></tr>
+          <tr><td><span class="rank-badge rank-7">7</span></td><td>Paket Komplit (Ace) 1 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td>1</td><td>Rp253.000</td><td>Rp253.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-card">
+      <h3>Daftar Harga Paket Premium — TOEFL Academy 2026</h3>
+      <table>
+        <thead><tr><th>Paket</th><th>Tipe</th><th>Harga Normal</th><th>Harga Jual</th><th>Diskon</th><th>Fav</th></tr></thead>
+        <tbody>
+          <tr class="highlight-row"><td>Starter Plan 1 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td><s>Rp179.000</s></td><td><strong>Rp99.000</strong></td><td>45%</td><td>&#11088;</td></tr>
+          <tr class="highlight-row"><td>Paket Bimbel TOEFL 3 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td><s>Rp259.000</s></td><td><strong>Rp159.000</strong></td><td>39%</td><td>&#11088;</td></tr>
+          <tr><td>Booster Plan 1 Bulan</td><td><span class="tag tag-blue">Perdana</span></td><td><s>Rp239.000</s></td><td><strong>Rp169.000</strong></td><td>29%</td><td></td></tr>
+          <tr><td>Ace Plan 1 Minggu</td><td><span class="tag tag-blue">Perdana</span></td><td><s>Rp299.000</s></td><td><strong>Rp169.000</strong></td><td>43%</td><td></td></tr>
+          <tr><td>Paket Komplit (Starter) 1bln</td><td><span class="tag tag-blue">Perdana</span></td><td><s>Rp259.000</s></td><td><strong>Rp169.000</strong></td><td>35%</td><td></td></tr>
+          <tr><td>Paket Komplit (Booster) 1bln</td><td><span class="tag tag-blue">Perdana</span></td><td><s>Rp299.000</s></td><td><strong>Rp199.000</strong></td><td>33%</td><td></td></tr>
+          <tr><td>Paket Komplit (Ace) 1bln</td><td><span class="tag tag-blue">Perdana</span></td><td><s>Rp399.000</s></td><td><strong>Rp269.000</strong></td><td>33%</td><td></td></tr>
+          <tr><td>Starter Plan 1bln</td><td><span class="tag tag-cyan">Perpanjangan</span></td><td><s>Rp179.000</s></td><td><strong>Rp99.000</strong></td><td>45%</td><td>&#11088;</td></tr>
+          <tr><td>Latihan Soal TOEFL 3bln</td><td><span class="tag tag-cyan">Perpanjangan</span></td><td><s>Rp259.000</s></td><td><strong>Rp159.000</strong></td><td>39%</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Avg Transaction Value Trend</h3>
+        <div class="chart-wrap"><canvas id="chartAvgTrx"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>New vs Returning Buyers per Bulan</h3>
+        <div class="chart-wrap"><canvas id="chartNewReturn"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon diag">&#9888;</div> Diagnosa Sales TOEFL Academy</div>
+      <div class="insight-grid">
+        <div class="insight-card success">
+          <h4>Starter Plan = Cash Cow</h4>
+          <p>23 trx (40% volume Jun). Harga Rp99K — paling affordable dan terjangkau. Entry point ideal untuk new users.</p>
+        </div>
+        <div class="insight-card success">
+          <h4>3 Bulan Berturut Growth &#128640;</h4>
+          <p>Apr +67% &rarr; Mei +10% &rarr; Jun +28%. Trajectory luar biasa. Juni ATH Rp8,1Jt. Momentum harus dipertahankan.</p>
+        </div>
+        <div class="insight-card warning">
+          <h4>Perpanjangan Sangat Rendah (11%)</h4>
+          <p>Hanya 3 transaksi perpanjangan di Juni. 141 active premium = pool besar yang belum di-retain. Retention system belum ada.</p>
+        </div>
+        <div class="insight-card info">
+          <h4>Paket Komplit = Upsell Opportunity</h4>
+          <p>Ace Plan avg Rp168K, Komplit Booster avg Rp202K, Komplit Ace Rp253K. Margin lebih tinggi tapi volume rendah. Push upsell.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="tab-page hidden" id="tab-kompetitor">
+    <div class="section">
+      <div class="section-title"><div class="icon komp">VS</div> Analisis Kompetitor Bimbel TOEFL — Instagram &amp; TikTok</div>
+    </div>
+
+    <div class="table-card">
+      <h3>Perbandingan Instagram — 5 Kompetitor Bimbel TOEFL</h3>
+      <table>
+        <thead><tr><th>Rank</th><th>Akun</th><th>Followers</th><th>ER</th><th>Avg Likes</th><th>Comments</th><th>Posts</th><th>14d Growth</th><th>Trend</th><th>Keunggulan</th><th>Kelemahan</th><th>Threat</th></tr></thead>
+        <tbody>
+          <tr><td><span class="rank-badge rank-1">1</span></td><td>@fulbrightindonesia</td><td>114.000</td><td>0,65%</td><td>727</td><td>15,6</td><td>3.063</td><td style="color:#059669">+352</td><td><span class="tag tag-green">&#9650;</span></td><td>Brand trust terkuat, government</td><td>Bukan bimbel langsung</td><td><span class="tag tag-green">RENDAH</span></td></tr>
+          <tr><td><span class="rank-badge rank-2">2</span></td><td>@yec.co.id</td><td>73.496</td><td>0,16%</td><td>112</td><td>2,3</td><td>4.156</td><td style="color:#059669">+388</td><td><span class="tag tag-green">&#9650;</span></td><td>Volume konten besar, growing</td><td>ER rendah, TT banned</td><td><span class="tag tag-red">TINGGI</span></td></tr>
+          <tr><td><span class="rank-badge rank-3">3</span></td><td>@belajartoeflbareng</td><td>52.870</td><td>0,04%</td><td>16</td><td>4,0</td><td>975</td><td style="color:#DC2626">0</td><td><span class="tag tag-red">DEAD</span></td><td>Brand established</td><td>INACTIVE sejak Jan 2026!</td><td><span class="tag tag-green">RENDAH</span></td></tr>
+          <tr class="highlight-row"><td><span class="rank-badge rank-4">4</span></td><td><strong>@toefl_academy.id</strong></td><td>352</td><td style="color:#059669"><strong>14,56%</strong></td><td>48,5</td><td>2,75</td><td>126</td><td style="color:#64748B">Baru tracking</td><td><span class="tag tag-green">&#9650;</span></td><td>ER #1 (14,56%!), TT 57.8K</td><td>Followers masih 352</td><td><span class="tag tag-yellow">SEDANG</span></td></tr>
+          <tr><td>—</td><td>@myskills.id</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td><span class="tag tag-yellow">—</span></td><td>TT 106.5K biggest</td><td>Not TOEFL specialist</td><td><span class="tag tag-yellow">SEDANG</span></td></tr>
+          <tr><td>—</td><td>@toefllounge</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td><span class="tag tag-yellow">—</span></td><td>ETS focused</td><td>Not trackable</td><td><span class="tag tag-green">RENDAH</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-card">
+      <h3>Perbandingan TikTok — Akun yang Ter-track</h3>
+      <table>
+        <thead><tr><th>Rank</th><th>Akun</th><th>Followers</th><th>Total Likes</th><th>Videos</th><th>14d Growth</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><span class="rank-badge rank-1">1</span></td><td>@myskill.id</td><td>106.500</td><td>869,6K</td><td>2.449</td><td style="color:#059669">+200</td><td><span class="tag tag-green">ACTIVE</span></td></tr>
+          <tr><td><span class="rank-badge rank-2">2</span></td><td>@yec.co.id</td><td>91.100</td><td>1,7Jt</td><td>877</td><td style="color:#DC2626">0</td><td><span class="tag tag-red">BANNED</span></td></tr>
+          <tr class="highlight-row"><td><span class="rank-badge rank-3">3</span></td><td><strong>@toefl_academy.id</strong></td><td>57.800</td><td>1,0Jt</td><td>2.197</td><td style="color:#64748B">N/A</td><td><span class="tag tag-yellow">TRACKING OFF</span></td></tr>
+          <tr><td>—</td><td>@belajartoeflbareng</td><td colspan="5" style="color:#94A3B8;">Tidak ditemukan di SocialBlade TikTok</td></tr>
+          <tr><td>—</td><td>@toefllounge</td><td colspan="5" style="color:#94A3B8;">Tidak ditemukan di SocialBlade TikTok</td></tr>
+          <tr><td>—</td><td>@fulbrightindonesia</td><td colspan="5" style="color:#94A3B8;">Tidak ditemukan di SocialBlade TikTok</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>TikTok: Followers vs Total Likes — Bubble</h3>
+        <div class="chart-wrap"><canvas id="chartKompBubble"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>IG 14-Day Growth — Akun Ter-track</h3>
+        <div class="chart-wrap"><canvas id="chartKomp14d"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon star">&#9733;</div> Competitive Advantage TOEFL Academy</div>
+      <div class="insight-grid">
+        <div class="insight-card success">
+          <h4>Kompetitor Utama Melemah</h4>
+          <p>@yec.co.id TT BANNED, @belajartoeflbareng INACTIVE. Dua direct competitor terbesar sudah keluar arena. Timing sempurna untuk akselerasi.</p>
+        </div>
+        <div class="insight-card success">
+          <h4>#1 TOEFL-Specific di TikTok</h4>
+          <p>57.8K TT + 1Jt likes. Jika exclude MySkill (career-general) dan YEC (banned), TOEFL Academy = LEADER murni di niche TOEFL TikTok.</p>
+        </div>
+        <div class="insight-card info">
+          <h4>Produk Terlengkap — 7 Paket Tiered</h4>
+          <p>Starter Rp99K, Booster Rp169K, Ace Rp169K/minggu, sampai Komplit Ace Rp269K. Pricing ladder lengkap untuk semua segmen.</p>
+        </div>
+        <div class="insight-card warning">
+          <h4>MySkill = Satu-satunya Ancaman Nyata</h4>
+          <p>106.5K TT (2x lipat). Tapi mereka bukan TOEFL specialist. Fokus mereka career skills. Differentiate lewat TOEFL expertise.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="tab-page hidden" id="tab-strategi">
+    <div class="kpi-row">
+      <div class="kpi-card indigo">
+        <div class="kpi-label">TT Video Library</div>
+        <div class="kpi-value">2.197</div>
+        <div class="kpi-sub">Video TikTok all-time</div>
+        <span class="kpi-change up">&#9650; Volume besar</span>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">TT Likes Total</div>
+        <div class="kpi-value">1 Juta</div>
+        <div class="kpi-sub">Engagement cukup kuat</div>
+        <span class="kpi-change flat">Avg 455 likes/video</span>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Content ROI</div>
+        <div class="kpi-value">Rp13.4K/video</div>
+        <div class="kpi-sub">Rp29,5Jt / 2.197 videos</div>
+        <span class="kpi-change flat">Moderate — bisa ditingkatkan</span>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-label">Overall Score</div>
+        <div class="kpi-value">52/100</div>
+        <div class="kpi-sub">Grade C- — ER IG kuat, followers perlu scale</div>
+        <span class="kpi-change up">&#9650; IG ER 14,56%</span>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">Monetization Score</div>
+        <div class="kpi-value">55%</div>
+        <div class="kpi-sub">Revenue growing tapi konversi rendah</div>
+        <span class="kpi-change up">&#9650; Improving</span>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-label">IG Engagement Rate</div>
+        <div class="kpi-value">14,56%</div>
+        <div class="kpi-sub">#1 tertinggi vs semua kompetitor!</div>
+        <span class="kpi-change up">&#9650; 22x Fulbright, 91x YEC</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon pilar">&#9649;</div> Analisis Pilar Konten — TOEFL Academy</div>
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3>Distribusi Pilar — Ideal vs Aktual (Estimasi)</h3>
+          <div class="chart-wrap"><canvas id="chartPilarIdeal"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Engagement per Pilar Konten</h3>
+          <div class="chart-wrap"><canvas id="chartPilarEng"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="table-card">
+        <h3>Komposisi Pilar Konten — Target vs Aktual</h3>
+        <p style="font-size:13px;color:#64748B;margin-bottom:12px;"><strong>Target Ideal:</strong></p>
+        <div class="pilar-bar">
+          <div style="width:30%;background:#6366F1;">Edukasi 30%</div>
+          <div style="width:25%;background:#F59E0B;">Tips TOEFL 25%</div>
+          <div style="width:20%;background:#059669;">Testimoni 20%</div>
+          <div style="width:15%;background:#EF4444;">Promo 15%</div>
+          <div style="width:10%;background:#8B5CF6;">Motivation 10%</div>
+        </div>
+        <p style="font-size:13px;color:#64748B;margin:12px 0;"><strong>Aktual Saat Ini (Estimasi):</strong></p>
+        <div class="pilar-bar">
+          <div style="width:50%;background:#6366F1;">Edukasi 50%</div>
+          <div style="width:15%;background:#F59E0B;">Tips 15%</div>
+          <div style="width:10%;background:#059669;">Testimoni 10%</div>
+          <div style="width:20%;background:#EF4444;">Promo 20%</div>
+          <div style="width:5%;background:#8B5CF6;">Motivation 5%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon funnel">&#9660;</div> Content Marketing Funnel — TOEFL Academy</div>
+      <div class="table-card">
+        <div class="funnel-row"><div class="funnel-label">AWARENESS</div><div class="funnel-bar" style="width:100%;background:linear-gradient(90deg,#6366F1,#312E81);">TikTok reels, IG content</div><div class="funnel-pct">~58K reach</div></div>
+        <div class="funnel-row"><div class="funnel-label">INTEREST</div><div class="funnel-bar" style="width:30%;background:linear-gradient(90deg,#8B5CF6,#7C3AED);">Tips TOEFL, score stories</div><div class="funnel-pct">~15K</div></div>
+        <div class="funnel-row"><div class="funnel-label">CONSIDERATION</div><div class="funnel-bar" style="width:15%;background:linear-gradient(90deg,#F59E0B,#D97706);">Testimoni, pricing, trial</div><div class="funnel-pct">~5K</div></div>
+        <div class="funnel-row"><div class="funnel-label">DOWNLOAD APP</div><div class="funnel-bar" style="width:5%;background:linear-gradient(90deg,#059669,#047857);">App store, bio link</div><div class="funnel-pct">856 (Jun)</div></div>
+        <div class="funnel-row"><div class="funnel-label">PURCHASE</div><div class="funnel-bar" style="width:2%;background:linear-gradient(90deg,#EF4444,#DC2626);">In-app purchase</div><div class="funnel-pct">57 (Jun)</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon audit">&#128270;</div> Content Audit — 10 Modul</div>
+      <div class="table-card">
+        <table>
+          <thead><tr><th>#</th><th>Modul</th><th>Score</th><th>Grade</th><th>Catatan</th><th>Prioritas</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Hook/Opening</td><td>45/100</td><td><span class="grade-badge grade-D">D</span></td><td>TT 455 avg likes/video = hook moderate tapi bisa lebih baik</td><td><span class="tag tag-red">High</span></td></tr>
+            <tr><td>2</td><td>Visual Quality</td><td>50/100</td><td><span class="grade-badge grade-C">C</span></td><td>Template cukup konsisten untuk TikTok, IG unknown</td><td><span class="tag tag-yellow">Medium</span></td></tr>
+            <tr><td>3</td><td>Storytelling</td><td>40/100</td><td><span class="grade-badge grade-D">D</span></td><td>Konten edukasi terlalu banyak (50%). Kurang narrative arc dan transformation</td><td><span class="tag tag-red">High</span></td></tr>
+            <tr><td>4</td><td>CTA Placement</td><td>45/100</td><td><span class="grade-badge grade-D">D</span></td><td>Konversi 6,7% = CTA perlu diperbaiki. Link bio optimization urgent</td><td><span class="tag tag-red">High</span></td></tr>
+            <tr><td>5</td><td>Hashtag Strategy</td><td>50/100</td><td><span class="grade-badge grade-C">C</span></td><td>Perlu niche hashtag: #belajartoefl #testtoefl #toeflpreparation</td><td><span class="tag tag-yellow">Medium</span></td></tr>
+            <tr><td>6</td><td>Caption/Desc Copy</td><td>45/100</td><td><span class="grade-badge grade-D">D</span></td><td>TT captions perlu hook dan CTA yang lebih kuat</td><td><span class="tag tag-yellow">Medium</span></td></tr>
+            <tr><td>7</td><td>Posting Consistency</td><td>70/100</td><td><span class="grade-badge grade-B">B</span></td><td>2.197 videos = dedicated. Volume bagus tapi perlu scheduling tool</td><td><span class="tag tag-green">Low</span></td></tr>
+            <tr><td>8</td><td>Community Engagement</td><td>40/100</td><td><span class="grade-badge grade-D">D</span></td><td>No comment data available. Perlu reply strategy</td><td><span class="tag tag-red">High</span></td></tr>
+            <tr><td>9</td><td>Repurposing Strategy</td><td>35/100</td><td><span class="grade-badge grade-D">D</span></td><td>TT content belum optimal repurpose ke IG Reels</td><td><span class="tag tag-red">High</span></td></tr>
+            <tr><td>10</td><td>Cross-Platform</td><td>35/100</td><td><span class="grade-badge grade-D">D</span></td><td>TT 57.8K vs IG 352. Gap besar. Repurpose TT content ke IG Reels urgent.</td><td><span class="tag tag-red">High</span></td></tr>
+          </tbody>
+        </table>
+        <div class="source-note" style="margin-top:12px;"><strong>Overall Content Score: 52/100 (Grade C-)</strong> — IG ER 14,56% luar biasa. TT volume kuat. Tapi IG followers kecil (352) dan cross-platform belum optimal. Perbaikan urgent: Scale IG followers, CTA, Storytelling, Repurposing.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon roadmap">&#127937;</div> 90-Day Content Roadmap — TOEFL Academy</div>
+      <div class="roadmap-grid">
+        <div class="roadmap-phase phase1">
+          <h4>Phase 1: Foundation (Jul 1-31)</h4>
+          <ul>
+            <li>Scale IG @toefl_academy.id dari 352 &rarr; 2.000 followers (ER 14,56% = engagement ready)</li>
+            <li>Audit top 50 TT videos by views — replicate format</li>
+            <li>Repurpose top TikTok videos ke IG Reels</li>
+            <li>Create content templates: Tips TOEFL, Score Story, Vocab Quick</li>
+            <li>A/B test CTA placement (first 3 sec vs end card)</li>
+            <li>Establish weekly TOEFL score transformation series</li>
+            <li>Bio link optimization — direct to app download</li>
+            <li>Reply ALL comments &lt;1 jam (SOP baru)</li>
+          </ul>
+        </div>
+        <div class="roadmap-phase phase2">
+          <h4>Phase 2: Growth (Ags 1-31)</h4>
+          <ul>
+            <li>Launch testimoni campaign 3x/minggu — score transformations</li>
+            <li>IG content push — minimum 2 posts/hari</li>
+            <li>Weekly Live TOEFL Tips on IG &amp; TT</li>
+            <li>Kolaborasi micro-influencer English education</li>
+            <li>Cross-platform repurposing: TT top content &rarr; IG Reels</li>
+            <li>User-generated content: student score screenshots</li>
+            <li>Quiz interaktif di TT &amp; IG Story (daily)</li>
+            <li>Reduce Edukasi dari 50% ke 30%, boost Tips 15% ke 25%</li>
+          </ul>
+        </div>
+        <div class="roadmap-phase phase3">
+          <h4>Phase 3: Scale (Sep 1-30)</h4>
+          <ul>
+            <li>Paid amplification — boost top Reels &amp; TikTok</li>
+            <li>Referral content dari 141 active premium users</li>
+            <li>Partnership dengan universitas &amp; study abroad agencies</li>
+            <li>Launch mini-series: "30 Days to TOEFL 550"</li>
+            <li>Community WhatsApp/Telegram study group</li>
+            <li>Countdown content menjelang pendaftaran beasiswa</li>
+            <li>App review campaign — testimonial screenshots</li>
+            <li>Automated content pipeline TT &harr; IG</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Engagement by Content Format (Estimasi)</h3>
+        <div class="chart-wrap"><canvas id="chartFormatEng"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Best Posting Time — Audience Active Hours</h3>
+        <div class="chart-wrap"><canvas id="chartPostTime"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><div class="icon diag">&#9888;</div> Diagnosa Strategi Konten</div>
+      <div class="insight-grid">
+        <div class="insight-card success">
+          <h4>Kekuatan: Volume Content TT Besar</h4>
+          <p>2.197 TT videos + 1Jt likes. Library content sangat besar. Foundation kuat untuk repurposing ke IG Reels.</p>
+        </div>
+        <div class="insight-card warning">
+          <h4>Gap Kritis: IG 352 Followers (Micro)</h4>
+          <p>ER 14,56% = TERBAIK di antara semua akun. Tapi followers hanya 352 vs Fulbright 114K. IMMEDIATE ACTION: aggressive IG growth campaign leverage ER tinggi.</p>
+        </div>
+        <div class="insight-card warning">
+          <h4>Gap: Edukasi Overweight, Tips Under</h4>
+          <p>Edukasi 50% (target 30%) vs Tips TOEFL 15% (target 25%). Shift ke more actionable tips format yang lebih engaging.</p>
+        </div>
+        <div class="insight-card info">
+          <h4>Quick Win: Score Transformation Series</h4>
+          <p>"Dari TOEFL 350 ke 550 dalam 30 hari" — this converts. User stories dengan before/after score = highest engagement potential.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="tab-page hidden" id="tab-target">
+    <div class="countdown-badge">
+      <div class="days">5</div>
+      <div class="days-label">Hari tersisa di Juni 2026 (data Centil s.d. 25 Juni)</div>
+    </div>
+
+    <div class="target-grid">
+      <div class="target-card">
+        <h4>&#128229; DOWNLOADER</h4>
+        <div class="target-row"><div class="label">Target</div><div class="value">1.250</div></div>
+        <div class="target-row"><div class="label">Achievement (Signups)</div><div class="value" style="color:#F59E0B">856</div></div>
+        <div class="progress-track"><div class="progress-fill yellow" style="width:68.5%">68,5%</div></div>
+        <div class="target-row"><div class="label">Sisa Gap</div><div class="value" style="color:#F59E0B">394</div></div>
+        <div class="gap-box">
+          <div class="gap-title">&#9888; Butuh 79/hari (5 hari sisa)</div>
+          <p>Pace saat ini ~34/hari. <span class="multiplier">2,3x lipat dari pace</span> = sangat challenging tapi not impossible jika ada campaign push.</p>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <h4>&#128081; USER PREMIUM</h4>
+        <div class="target-row"><div class="label">Target</div><div class="value">125</div></div>
+        <div class="target-row"><div class="label">Achievement</div><div class="value" style="color:#F59E0B">57</div></div>
+        <div class="progress-track"><div class="progress-fill yellow" style="width:45.6%">45,6%</div></div>
+        <div class="target-row"><div class="label">Sisa Gap</div><div class="value" style="color:#EF4444">68</div></div>
+        <div class="gap-box">
+          <div class="gap-title">&#9888; Butuh 14/hari (5 hari sisa)</div>
+          <p>Pace saat ini ~2,3/hari. <span class="multiplier">6x lipat dari pace</span> = sangat sulit dicapai. Perlu flash sale massive.</p>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <h4>&#128176; SALES (REVENUE)</h4>
+        <div class="target-row"><div class="label">Target</div><div class="value">Rp10.000.000</div></div>
+        <div class="target-row"><div class="label">Achievement</div><div class="value" style="color:#F59E0B">Rp8.125.520</div></div>
+        <div class="progress-track"><div class="progress-fill yellow" style="width:81.3%">81,3%</div></div>
+        <div class="target-row"><div class="label">Sisa Gap</div><div class="value" style="color:#F59E0B">Rp1.874.480</div></div>
+        <div class="gap-box">
+          <div class="gap-title">&#9888; Butuh Rp375K/hari (5 hari sisa)</div>
+          <p>Pace saat ini Rp325K/hari. <span class="multiplier">1,15x dari pace</span> = <strong>ACHIEVABLE!</strong> Sedikit push bisa capai target.</p>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <h4>&#128200; KONVERSI</h4>
+        <div class="target-row"><div class="label">Target</div><div class="value">10,00%</div></div>
+        <div class="target-row"><div class="label">Achievement</div><div class="value" style="color:#EF4444">6,66%</div></div>
+        <div class="progress-track"><div class="progress-fill red" style="width:66.6%">66,6%</div></div>
+        <div class="target-row"><div class="label">Gap</div><div class="value" style="color:#EF4444">-3,34pp</div></div>
+        <div class="gap-box">
+          <div class="gap-title">&#9888; KONVERSI DI BAWAH TARGET</div>
+          <p>57/856 = 6,66% vs target 10%. <span class="multiplier">0,67x target</span>. Banyak downloader tidak convert ke premium.</p>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <h4>&#128178; RATA-RATA HARGA</h4>
+        <div class="target-row"><div class="label">Target</div><div class="value">Rp80.000</div></div>
+        <div class="target-row"><div class="label">Achievement</div><div class="value" style="color:#059669">Rp140.095</div></div>
+        <div class="progress-track"><div class="progress-fill green" style="width:100%">175,1%</div></div>
+        <div class="target-row"><div class="label">Over-achieve</div><div class="value" style="color:#059669">+Rp60.095</div></div>
+        <div class="gap-box ok">
+          <div class="gap-title">&#10004; TARGET EXCEEDED!</div>
+          <p>Avg harga Rp140K vs target Rp80K = <span class="multiplier ok">1,75x target</span>. Users membayar 75% lebih tinggi dari ekspektasi!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Target vs Actual — Semua Metrik (%)</h3>
+        <div class="chart-wrap"><canvas id="chartTargetVsActual"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Revenue Projection — Juni 2026</h3>
+        <div class="chart-wrap"><canvas id="chartProjection"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="tab-page hidden" id="tab-actionplan">
+    <div class="action-plan-header">
+      <h2>&#9889; Action Plan — TOEFL Academy Juli 2026</h2>
+      <p>10 aksi marketing + 10 aksi sales berdasarkan data analytics &amp; competitive intelligence</p>
+    </div>
+
+    <div class="plan-section-header">
+      <div class="plan-icon mkt">M</div>
+      <div><h3>Rencana Marketing</h3><span>10 aksi prioritas untuk akselerasi growth &amp; engagement</span></div>
+    </div>
+
+
+    <div class="action-card">
+      <div class="action-num mkt top3">1</div>
+      <div class="action-body">
+        <h4>Scale IG dari 352 ke 2.000+ Followers <span class="action-tag priority">PRIORITY</span></h4>
+        <p>ER 14,56% = TERTINGGI di semua akun! Audience super-engaged tapi base kecil (352). Aggressive growth: daily Reels dari TT repurpose, hashtag TOEFL niche, collab, giveaway. IG sudah ter-track SocialBlade.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-now">&#9889; Do Now</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 2.000 IG followers dalam 30 hari, maintain ER >5%</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt top3">2</div>
+      <div class="action-body">
+        <h4>Repurpose Top 100 TikTok ke IG Reels <span class="action-tag priority">PRIORITY</span></h4>
+        <p>2.197 TT videos = library emas. Sort by views, ambil 100 terbaik, re-edit dengan hook baru untuk IG Reels. Instant cross-platform growth.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-now">&#9889; Do Now</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 100 IG Reels dalam 30 hari, ER >1%</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt top3">3</div>
+      <div class="action-body">
+        <h4>Score Transformation Campaign <span class="action-tag priority">PRIORITY</span></h4>
+        <p>"TOEFL 350 ke 550 dalam 30 hari" series. Before/after score screenshots dari 141 active premium users. Highest converting content type.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-med">&#8594; Med Effort</span>
+          <span class="action-tag time-now">&#9889; Do Now</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 10 score transformation posts, +500 signups</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt">4</div>
+      <div class="action-body">
+        <h4>Capitalize Competitor Weakness </h4>
+        <p>@belajartoeflbareng INACTIVE, @yec.co.id TT BANNED. Aggressively target their audience. Use their hashtags, similar content format.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-week">&#128197; This Week</span>
+        </div>
+        <div class="action-kpi">KPI: Target: Capture 5% of competitor audience</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt">5</div>
+      <div class="action-body">
+        <h4>Daily TikTok Tips Shorts (15-30 sec) </h4>
+        <p>Quick TOEFL vocabulary, grammar, listening tips. High scroll-stop potential. Current 455 avg likes bisa naik 2x.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-med">&#8594; Med Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-now">&#9889; Do Now</span>
+        </div>
+        <div class="action-kpi">KPI: Target: Avg likes naik dari 455 ke 800</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt">6</div>
+      <div class="action-body">
+        <h4>Weekly Live TOEFL Practice Session </h4>
+        <p>IG Live + TT Live simulasi tes TOEFL. Drive engagement dan community building. Fulbright IG ER 0,65% dari konten interaktif.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-med">&#8594; Med Impact</span>
+          <span class="action-tag effort-med">&#8594; Med Effort</span>
+          <span class="action-tag time-week">&#128197; This Week</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 50+ live viewers per session</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt">7</div>
+      <div class="action-body">
+        <h4>Kolaborasi Study Abroad Agencies </h4>
+        <p>Partner dengan agen beasiswa dan study abroad. Cross-promotion ke audiens yang NEED TOEFL score.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-high">&#9650; High Effort</span>
+          <span class="action-tag time-month">&#128198; This Month</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 3 kolaborasi, +1.000 followers baru</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt">8</div>
+      <div class="action-body">
+        <h4>App Store Optimization </h4>
+        <p>Update keywords: "TOEFL preparation", "bimbel TOEFL online", "latihan soal TOEFL". 856 signups bulan ini bisa ditingkatkan.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-med">&#8594; Med Impact</span>
+          <span class="action-tag effort-med">&#8594; Med Effort</span>
+          <span class="action-tag time-month">&#128198; This Month</span>
+        </div>
+        <div class="action-kpi">KPI: Target: +25% organic downloads</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt">9</div>
+      <div class="action-body">
+        <h4>University Partnership Content </h4>
+        <p>Buat konten kolaborasi dengan mahasiswa dan alumni yang lolos TOEFL. Social proof dari kalangan akademik.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-med">&#8594; Med Impact</span>
+          <span class="action-tag effort-high">&#9650; High Effort</span>
+          <span class="action-tag time-month">&#128198; This Month</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 5 university partner contents</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num mkt">10</div>
+      <div class="action-body">
+        <h4>Email/WA Nurture Sequence </h4>
+        <p>856 signups Jun tapi hanya 57 convert (6,7%). Setup automated nurture: Day 1 welcome, Day 3 tips, Day 7 trial, Day 14 promo.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-med">&#8594; Med Effort</span>
+          <span class="action-tag time-week">&#128197; This Week</span>
+        </div>
+        <div class="action-kpi">KPI: Target: Konversi signup-to-paid naik dari 6,7% ke 12%</div>
+      </div>
+    </div>
+
+    <div style="margin-top:40px"></div>
+    <div class="plan-section-header">
+      <div class="plan-icon sls">S</div>
+      <div><h3>Rencana Sales</h3><span>10 aksi prioritas untuk boost revenue &amp; retention</span></div>
+    </div>
+
+
+    <div class="action-card">
+      <div class="action-num sls top3">1</div>
+      <div class="action-body">
+        <h4>Close Revenue Gap Juni — Push Rp1,9Jt <span class="action-tag priority">PRIORITY</span></h4>
+        <p>Gap Rp1.874.480 ke target Rp10Jt. Flash sale 5 hari: "Starter Plan Rp79K" atau bundle discount. Pace Rp325K/hari, butuh Rp375K/hari.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-now">&#9889; Do Now</span>
+        </div>
+        <div class="action-kpi">KPI: Target: Revenue Juni capai Rp10Jt</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls top3">2</div>
+      <div class="action-body">
+        <h4>Perpanjangan Push — Only 3 trx bulan ini! <span class="action-tag priority">PRIORITY</span></h4>
+        <p>Perpanjangan hanya 3 trx (5% volume). 141 active premium = pool besar. In-app notif + WA blast ke user mendekati expire.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-now">&#9889; Do Now</span>
+        </div>
+        <div class="action-kpi">KPI: Target: Perpanjangan naik dari 5% ke 20%</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls top3">3</div>
+      <div class="action-body">
+        <h4>Upsell Starter ke Booster/Ace <span class="action-tag priority">PRIORITY</span></h4>
+        <p>23 Starter users (Rp99K) bisa di-upsell ke Booster (Rp169K) atau Ace (Rp169K). +Rp70K per upsell = significant revenue boost.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-now">&#9889; Do Now</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 10 upsell/bulan = +Rp700K</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls">4</div>
+      <div class="action-body">
+        <h4>Fix Konversi 6,7% ke 10% </h4>
+        <p>Onboarding flow improvement: guided tour, first tryout free, gamification. Reduce friction dari download ke purchase.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-med">&#8594; Med Effort</span>
+          <span class="action-tag time-week">&#128197; This Week</span>
+        </div>
+        <div class="action-kpi">KPI: Target: Konversi naik dari 6,7% ke 10%</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls">5</div>
+      <div class="action-body">
+        <h4>Paket Komplit Awareness Campaign </h4>
+        <p>Komplit Ace avg Rp253K (tertinggi). Tapi hanya 1 trx. Most users tidak tahu produk ini exist. Dedicated campaign.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-med">&#8594; Med Impact</span>
+          <span class="action-tag effort-med">&#8594; Med Effort</span>
+          <span class="action-tag time-month">&#128198; This Month</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 10 Paket Komplit trx/bulan</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls">6</div>
+      <div class="action-body">
+        <h4>Ace Plan 1 Minggu — Sprint Package </h4>
+        <p>7 trx, avg Rp168K. Perfect untuk TOEFL prep sebelum tes. Position sebagai "Last-Minute TOEFL Boost". High urgency = high conversion.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-med">&#8594; Med Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-week">&#128197; This Week</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 15 Ace Plan trx/bulan</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls">7</div>
+      <div class="action-body">
+        <h4>WA Broadcast ke 856 Signups Jun </h4>
+        <p>Segment: Downloaded tapi belum bayar (799 orang). Personal WA dengan promo code khusus.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-med">&#8594; Med Effort</span>
+          <span class="action-tag time-week">&#128197; This Week</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 5% conversion dari broadcast = 40 sales</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls">8</div>
+      <div class="action-body">
+        <h4>Referral Program — Ajak Teman </h4>
+        <p>"Ajak 1 teman belajar TOEFL, dapat perpanjangan 1 minggu gratis." Leverage 141 active users.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-high">&#9650; High Effort</span>
+          <span class="action-tag time-month">&#128198; This Month</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 30 referral/bulan</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls">9</div>
+      <div class="action-body">
+        <h4>Bundle Pricing — TOEFL + Practice Test </h4>
+        <p>Buat bundle Bimbel 3bln + Latihan Soal = Rp199K (vs beli terpisah Rp318K). Value proposition lebih kuat.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-med">&#8594; Med Impact</span>
+          <span class="action-tag effort-med">&#8594; Med Effort</span>
+          <span class="action-tag time-month">&#128198; This Month</span>
+        </div>
+        <div class="action-kpi">KPI: Target: 20 bundle sales/bulan</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="action-num sls">10</div>
+      <div class="action-body">
+        <h4>Monthly Revenue System — Rp10Jt Baseline </h4>
+        <p>Jun Rp8,1Jt (ATH). Target: establish Rp10Jt/bulan sebagai baseline. Weekly tracking + daily revenue dashboard.</p>
+        <div class="action-meta">
+          <span class="action-tag impact-high">&#9650; High Impact</span>
+          <span class="action-tag effort-low">&#9660; Low Effort</span>
+          <span class="action-tag time-now">&#9889; Do Now</span>
+        </div>
+        <div class="action-kpi">KPI: Target: Revenue ≥Rp10Jt/bulan mulai Jul</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="tab-page hidden" id="tab-semua"></div>
+
+
+  <div class="footer">
+    Dashboard TOEFL Academy — PT Cerebrum Edukanesia Nusantara &copy; 2026<br>
+    Data Marketing: <a href="https://socialblade.com" target="_blank">SocialBlade</a> | Data Sales: Centil Analytics<br>
+    Generated 25 Juni 2026
+  </div>
+</div>
+
+
+<script>
+function showTab(tabName) {
+  var pages = document.querySelectorAll('.tab-page');
+  var btns = document.querySelectorAll('.tab-btn');
+  if (tabName === 'semua') {
+    pages.forEach(function(p) { p.classList.remove('hidden'); });
+    btns.forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-tab') === 'semua'); });
+    Object.keys(allCharts).forEach(function(k) { if (allCharts[k] && typeof allCharts[k].resize === 'function') allCharts[k].resize(); });
+    return;
+  }
+  pages.forEach(function(p) { var id = p.id.replace('tab-', ''); p.classList.toggle('hidden', id !== tabName); });
+  btns.forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-tab') === tabName); });
+  setTimeout(function() { Object.keys(allCharts).forEach(function(k) { if (allCharts[k] && typeof allCharts[k].resize === 'function') allCharts[k].resize(); }); }, 50);
+}
+
+var allCharts = {};
+function mk(id, cfg) {
+  try { var el = document.getElementById(id); if (!el) return null; return new Chart(el, cfg); }
+  catch(e) { console.error('Chart ' + id + ': ' + e); return null; }
+}
+
+// 1. TT Followers
+allCharts.ttFollowers = mk('chartTTFollowers', { type:'bar', data:{ labels:['MySkill.id','YEC (BANNED)','TOEFL Academy','BelajarTOEFL','TOEFLLounge','Fulbright'], datasets:[{ label:'TT Followers', data:[106500,91100,57800,0,0,0], backgroundColor:['#94A3B8','#EF4444','#6366F1','#D1D5DB','#D1D5DB','#D1D5DB'], borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{legend:{display:false}}, scales:{x:{beginAtZero:true,grid:{color:'#F1F5F9'}},y:{grid:{display:false}}} } });
+
+// 2. IG Followers
+allCharts.igFollowers = mk('chartIGFollowers', { type:'bar', data:{ labels:['Fulbright ID','YEC','BelajarTOEFL','TOEFL Academy'], datasets:[{ label:'IG Followers', data:[114000,73496,52870,352], backgroundColor:['#6366F1','#F59E0B','#94A3B8','#EF4444'], borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{legend:{display:false}}, scales:{x:{beginAtZero:true,grid:{color:'#F1F5F9'}},y:{grid:{display:false}}} } });
+
+// 3. IG ER
+allCharts.igER = mk('chartIGER', { type:'bar', data:{ labels:['TOEFL Academy','Fulbright ID','YEC','BelajarTOEFL'], datasets:[{ label:'ER (%)', data:[14.56,0.65,0.16,0.04], backgroundColor:['#059669','#6366F1','#F59E0B','#EF4444'], borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,grid:{color:'#F1F5F9'},title:{display:true,text:'ER (%)'}},x:{grid:{display:false}}} } });
+
+// 4. IG 14d Growth
+allCharts.ig14d = mk('chartIG14d', { type:'bar', data:{ labels:['YEC','Fulbright ID','BelajarTOEFL'], datasets:[{ label:'14d Growth', data:[388,352,0], backgroundColor:function(ctx){var v=[388,352,0];return v[ctx.dataIndex]>0?'#6366F1':'#EF4444';}, borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{grid:{color:'#F1F5F9'}},x:{grid:{display:false}}} } });
+
+// 5. Health Score Radar
+allCharts.healthScore = mk('chartHealthScore', { type:'radar', data:{ labels:['TikTok Presence','Revenue Growth','Content Volume','Signups Trend','Conversion','IG Engagement'], datasets:[{ label:'TOEFL Academy', data:[65,85,70,80,40,90], borderColor:'#6366F1', backgroundColor:'rgba(99,102,241,0.15)', borderWidth:2, pointBackgroundColor:'#6366F1' },{ label:'Industry Avg', data:[50,50,50,50,50,50], borderColor:'#94A3B8', backgroundColor:'rgba(148,163,184,0.05)', borderWidth:1, borderDash:[5,5], pointRadius:0 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}}, scales:{r:{beginAtZero:true,max:100,ticks:{stepSize:25,font:{size:10}},grid:{color:'#E2E8F0'}}} } });
+
+// 6. User Signups 2026
+allCharts.signups = mk('chartSignups', { type:'bar', data:{ labels:['Jan','Feb','Mar','Apr','Mei','Jun*'], datasets:[{ label:'Signups', data:[445,313,274,594,643,856], backgroundColor:function(ctx){var v=[445,313,274,594,643,856];return v[ctx.dataIndex]>=600?'#6366F1':v[ctx.dataIndex]>=400?'#818CF8':'#C7D2FE';}, borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,grid:{color:'#F1F5F9'},title:{display:true,text:'Signups'}},x:{grid:{display:false}}} } });
+
+// 7. Revenue Trend
+allCharts.revenue = mk('chartRevenue', { type:'line', data:{ labels:['Sep 25','Oct 25','Nov 25','Des 25','Jan 26','Feb 26','Mar 26','Apr 26','Mei 26','Jun 26*'], datasets:[{ label:'Revenue (Jt)', data:[4.1,4.8,2.5,3.9,3.4,2.4,3.5,5.8,6.4,8.1], borderColor:'#6366F1', backgroundColor:'rgba(99,102,241,0.1)', borderWidth:3, pointBackgroundColor:'#6366F1', pointRadius:6, pointHoverRadius:8, fill:true, tension:0.3 },{ label:'Avg', data:[4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5], borderColor:'#94A3B8', borderDash:[5,5], borderWidth:1, pointRadius:0, fill:false }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}}, scales:{y:{beginAtZero:true,grid:{color:'#F1F5F9'},title:{display:true,text:'Revenue (Juta Rp)'}},x:{grid:{display:false}}} } });
+
+// 8. Top Packages
+allCharts.topPkg = mk('chartTopPkg', { type:'bar', data:{ labels:['Starter 1bln','Bimbel TOEFL 3bln','Ace Plan 1mgg','Booster 1bln','Komplit Booster'], datasets:[{ label:'Revenue (Rp)', data:[2303950,2152500,1176535,1160535,604500], backgroundColor:['#6366F1','#818CF8','#A5B4FC','#C7D2FE','#E0E7FF'], borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return 'Rp'+ctx.raw.toLocaleString('id-ID');}}}}, scales:{x:{beginAtZero:true,grid:{color:'#F1F5F9'}},y:{grid:{display:false}}} } });
+
+// 9. Perdana vs Perpanjangan
+allCharts.perdanaPerpanj = mk('chartPerdanaPerpanj', { type:'bar', data:{ labels:['Sep 25','Oct 25','Nov 25','Des 25','Jan 26','Feb 26','Mar 26','Apr 26','Mei 26','Jun 26*'], datasets:[ {label:'Perdana',data:[3.9,4.6,2.4,3.6,3.3,1.8,3.1,4.8,5.5,7.8],backgroundColor:'#6366F1',borderRadius:6}, {label:'Perpanjangan',data:[0.2,0.2,0.2,0.4,0.1,0.6,0.3,1.0,0.8,0.3],backgroundColor:'#C7D2FE',borderRadius:6} ] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'top'}}, scales:{y:{beginAtZero:true,stacked:true,grid:{color:'#F1F5F9'},title:{display:true,text:'Juta Rp'}},x:{stacked:true,grid:{display:false}}} } });
+
+// 10. Transaction Trend
+allCharts.trxTrend = mk('chartTrxTrend', { type:'bar', data:{ labels:['Sep 25','Oct 25','Nov 25','Des 25','Jan 26','Feb 26','Mar 26','Apr 26','Mei 26','Jun 26*'], datasets:[{ label:'Trx Sukses', data:[29,36,22,32,24,17,22,38,42,58], backgroundColor:function(ctx){var v=[29,36,22,32,24,17,22,38,42,58];return v[ctx.dataIndex]>=40?'#6366F1':v[ctx.dataIndex]>=25?'#818CF8':'#C7D2FE';}, borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,grid:{color:'#F1F5F9'},title:{display:true,text:'Transaksi'}},x:{grid:{display:false}}} } });
+
+// 11. Kompetitor Bubble (TT)
+allCharts.kompBubble = mk('chartKompBubble', { type:'bubble', data:{ datasets:[ {label:'TOEFL Academy',data:[{x:57800,y:1000000,r:12}],backgroundColor:'rgba(99,102,241,0.6)',borderColor:'#6366F1'}, {label:'MySkill',data:[{x:106500,y:869600,r:14}],backgroundColor:'rgba(148,163,184,0.6)',borderColor:'#94A3B8'}, {label:'YEC (BANNED)',data:[{x:91100,y:1700000,r:10}],backgroundColor:'rgba(239,68,68,0.4)',borderColor:'#EF4444'} ] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom',labels:{font:{size:10}}}}, scales:{x:{title:{display:true,text:'TT Followers'},grid:{color:'#F1F5F9'}},y:{title:{display:true,text:'Total Likes'},grid:{color:'#F1F5F9'},beginAtZero:true}} } });
+
+// 12. 14d Growth Kompetitor IG
+allCharts.komp14d = mk('chartKomp14d', { type:'bar', data:{ labels:['YEC','Fulbright ID','BelajarTOEFL'], datasets:[{ label:'14d Growth', data:[388,352,0], backgroundColor:function(ctx){var v=[388,352,0];return v[ctx.dataIndex]>0?'#6366F1':'#EF4444';}, borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{legend:{display:false}}, scales:{x:{grid:{color:'#F1F5F9'}},y:{grid:{display:false}}} } });
+
+// 13. Pilar Ideal vs Actual
+allCharts.pilarIdeal = mk('chartPilarIdeal', { type:'bar', data:{ labels:['Edukasi','Tips TOEFL','Testimoni','Promo & CTA','Motivation'], datasets:[ {label:'Target (%)',data:[30,25,20,15,10],backgroundColor:'rgba(99,102,241,0.3)',borderColor:'#6366F1',borderWidth:2,borderRadius:6}, {label:'Aktual (%)',data:[50,15,10,20,5],backgroundColor:'rgba(239,68,68,0.3)',borderColor:'#EF4444',borderWidth:2,borderRadius:6} ] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'top'}}, scales:{y:{beginAtZero:true,max:60,grid:{color:'#F1F5F9'}},x:{grid:{display:false}}} } });
+
+// 14. Engagement per Pilar
+allCharts.pilarEng = mk('chartPilarEng', { type:'bar', data:{ labels:['Edukasi','Tips TOEFL','Testimoni','Promo & CTA','Motivation'], datasets:[{ label:'Avg Views/Video', data:[350,700,900,250,500], backgroundColor:['#6366F1','#F59E0B','#059669','#EF4444','#8B5CF6'], borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,grid:{color:'#F1F5F9'}},x:{grid:{display:false}}} } });
+
+// 15. Format Engagement
+allCharts.formatEng = mk('chartFormatEng', { type:'bar', data:{ labels:['Reels/Short Video','Carousel','Single Image','Story'], datasets:[{ label:'Avg ER (%)', data:[1.5,1.0,0.3,0.1], backgroundColor:['#6366F1','#3B82F6','#F59E0B','#EF4444'], borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,grid:{color:'#F1F5F9'},title:{display:true,text:'ER (%)'}},x:{grid:{display:false}}} } });
+
+// 16. Best Post Time
+allCharts.postTime = mk('chartPostTime', { type:'bar', data:{ labels:['06:00','08:00','10:00','12:00','14:00','16:00','18:00','20:00','22:00'], datasets:[{ label:'Engagement Index', data:[25,50,45,60,30,55,80,95,50], backgroundColor:function(ctx){var v=[25,50,45,60,30,55,80,95,50];return v[ctx.dataIndex]>=80?'#6366F1':v[ctx.dataIndex]>=50?'#818CF8':'#D1D5DB';}, borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,max:100,grid:{color:'#F1F5F9'},title:{display:true,text:'Index'}},x:{grid:{display:false}}} } });
+
+// 17. Target vs Actual
+allCharts.targetVsActual = mk('chartTargetVsActual', { type:'bar', data:{ labels:['Downloader','User Premium','Sales (Jt)','Konversi (%)','Avg Harga (K)'], datasets:[ {label:'Target',data:[1250,125,10,10,80],backgroundColor:'rgba(99,102,241,0.3)',borderColor:'#6366F1',borderWidth:2,borderRadius:6}, {label:'Actual',data:[856,57,8.1,6.66,140],backgroundColor:function(ctx){var pct=[68.5,45.6,81.3,66.6,175];return pct[ctx.dataIndex]>=100?'rgba(5,150,105,0.5)':pct[ctx.dataIndex]>=70?'rgba(245,158,11,0.5)':'rgba(239,68,68,0.5)';},borderRadius:6} ] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'top'}}, scales:{y:{beginAtZero:true,grid:{color:'#F1F5F9'}},x:{grid:{display:false}}} } });
+
+// 18. Revenue Projection
+allCharts.projection = mk('chartProjection', { type:'line', data:{ labels:['1 Jun','5','10','15','20','25','30 Jun'], datasets:[ {label:'Target Pace',data:[0,1.67,3.33,5.0,6.67,8.33,10.0],borderColor:'#6366F1',borderDash:[5,5],borderWidth:2,pointRadius:0,fill:false}, {label:'Actual',data:[0,1.2,2.8,4.5,6.3,8.1,null],borderColor:'#EF4444',borderWidth:2,pointRadius:4,pointBackgroundColor:'#EF4444',fill:false}, {label:'Projected',data:[null,null,null,null,null,8.1,9.7],borderColor:'#F59E0B',borderDash:[3,3],borderWidth:2,pointRadius:3,fill:false} ] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}}, scales:{y:{beginAtZero:true,max:12,grid:{color:'#F1F5F9'},title:{display:true,text:'Revenue (Juta Rp)'}},x:{grid:{display:false}}} } });
+
+// 19. Avg Trx Value
+allCharts.avgTrx = mk('chartAvgTrx', { type:'line', data:{ labels:['Sep 25','Oct 25','Nov 25','Des 25','Jan 26','Feb 26','Mar 26','Apr 26','Mei 26','Jun 26*'], datasets:[{ label:'Avg Trx (Rp)', data:[139902,133120,115376,123370,140344,143042,157522,152677,151289,140095], borderColor:'#8B5CF6', backgroundColor:'rgba(139,92,246,0.1)', borderWidth:2, pointBackgroundColor:'#8B5CF6', pointRadius:5, fill:true, tension:0.3 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return 'Rp'+Math.round(ctx.raw).toLocaleString('id-ID');}}}}, scales:{y:{grid:{color:'#F1F5F9'},title:{display:true,text:'Rp'}},x:{grid:{display:false}}} } });
+
+// 20. New vs Returning
+allCharts.newReturn = mk('chartNewReturn', { type:'bar', data:{ labels:['Sep 25','Oct 25','Nov 25','Des 25','Jan 26','Feb 26','Mar 26','Apr 26','Mei 26','Jun 26*'], datasets:[ {label:'New Buyers',data:[28,35,21,29,23,13,20,32,36,56],backgroundColor:'#6366F1',borderRadius:6}, {label:'Returning',data:[1,1,1,1,0,3,1,4,3,1],backgroundColor:'#C7D2FE',borderRadius:6} ] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'top'}}, scales:{y:{beginAtZero:true,stacked:true,grid:{color:'#F1F5F9'}},x:{stacked:true,grid:{display:false}}} } });
+
+</script>
+</body>
+</html>
